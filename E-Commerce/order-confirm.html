@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Payment - CuteBunch</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .confirmation-page {
+            padding: 60px 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .confirmation-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .confirmation-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .confirmation-icon {
+            width: 100px;
+            height: 100px;
+            background: #00b894;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        .confirmation-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 184, 148, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0); }
+        }
+        
+        .order-id {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .payment-form {
+            margin-top: 30px;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 15px 0;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(255, 133, 162, 0.05);
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+        
+        .preview-image {
+            max-width: 300px;
+            margin: 20px auto;
+            position: relative;
+        }
+        
+        .preview-image img {
+            width: 100%;
+            border-radius: 12px;
+        }
+        
+        .btn-remove {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .help-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .success-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-heart" style="color: #ff85a2;"></i>
+                        <span class="logo-text" style="font-family: 'Comic Neue', cursive;">CuteBunch</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="confirmation-page">
+        <div class="container">
+            <div class="confirmation-card">
+                <div class="confirmation-header">
+                    <div class="confirmation-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Payment Confirmation 🎉</h1>
+                    <p>Submit your payment details to complete the order</p>
+                </div>
+                
+                <div class="order-id" id="orderIdDisplay">
+                    Order ID: Loading...
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="fas fa-receipt"></i> Order Details</h3>
+                    <div id="orderDetails">
+                        <!-- Order details will load here -->
+                    </div>
+                </div>
+                
+                <form id="paymentProofForm" class="payment-form">
+                    <div class="form-section">
+                        <h3><i class="fas fa-credit-card"></i> Payment Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="transactionId">
+                                <i class="fas fa-id-card"></i> UPI Transaction ID *
+                            </label>
+                            <input type="text" id="transactionId" required 
+                                   placeholder="Example: UPIR1234567890123456">
+                            <small class="form-help">Find this in your payment receipt</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="upiApp">
+                                <i class="fas fa-mobile-alt"></i> Which UPI app did you use? *
+                            </label>
+                            <select id="upiApp" required>
+                                <option value="">Select App</option>
+                                <option value="gpay">Google Pay</option>
+                                <option value="phonepe">PhonePe</option>
+                                <option value="paytm">Paytm</option>
+                                <option value="bhim">BHIM UPI</option>
+                                <option value="other">Other App</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="paymentTime">
+                                <i class="fas fa-clock"></i> Payment Time *
+                            </label>
+                            <input type="datetime-local" id="paymentTime" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-camera"></i> Payment Screenshot (Optional)</h3>
+                        <p>Upload screenshot for faster verification</p>
+                        
+                        <div class="upload-area" onclick="document.getElementById('screenshotFile').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload payment screenshot</p>
+                            <p class="upload-note">JPG, PNG up to 5MB</p>
+                        </div>
+                        
+                        <input type="file" id="screenshotFile" accept="image/*" hidden 
+                               onchange="previewImage(this)">
+                        
+                        <div class="preview-image" id="previewContainer" style="display: none;">
+                            <img id="imagePreview" src="" alt="Preview">
+                            <button type="button" class="btn-remove" onclick="removeImage()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="help-box">
+                        <p><i class="fas fa-info-circle"></i> 
+                            We'll verify your payment manually within 30 minutes. 
+                            You'll receive confirmation via WhatsApp.
+                        </p>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 18px; background: #ff85a2;">
+                        <i class="fas fa-paper-plane"></i> Submit Payment Details
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="confirmation-icon" style="background: #00b894;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Submitted! 🎀</h2>
+            <p>Your payment details have been received.</p>
+            <p><strong>Order ID:</strong> <span id="finalOrderId"></span></p>
+            <p>We'll verify and contact you shortly.</p>
+            <div style="margin-top: 30px;">
+                <a href="index.html" class="btn btn-primary" style="background: #ff85a2;">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load order data
+        function loadOrderData() {
+            const order = JSON.parse(localStorage.getItem('currentOrder'));
+            
+            if (!order) {
+                window.location.href = 'cart.html';
+                return;
+            }
+            
+            // Display order ID
+            document.getElementById('orderIdDisplay').textContent = `Order ID: ${order.id}`;
+            
+            // Display order details
+            const orderDetails = document.getElementById('orderDetails');
+            orderDetails.innerHTML = `
+                <p><strong>Amount Paid:</strong> ₹${order.amount}</p>
+                <p><strong>Paid to UPI ID:</strong> ${order.upiId}</p>
+                <p><strong>Customer:</strong> ${order.customer.name}</p>
+                <p><strong>Phone:</strong> ${order.customer.phone}</p>
+            `;
+            
+            // Set current time for payment time
+            const now = new Date();
+            const timeString = now.toISOString().slice(0, 16);
+            document.getElementById('paymentTime').value = timeString;
+        }
+        
+        // Preview uploaded image
+        function previewImage(input) {
+            const file = input.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('previewContainer').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Remove image
+        function removeImage() {
+            document.getElementById('screenshotFile').value = '';
+            document.getElementById('previewContainer').style.display = 'none';
+        }
+        
+        // Handle form submission
+        document.getElementById('paymentProofForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const order = JSON.parse(localStorage.getItem('currentOrder'));
+            if (!order) return;
+            
+            const transactionId = document.getElementById('transactionId').value.trim();
+            if (!transactionId) {
+                alert('Please enter Transaction ID');
+                return;
+            }
+            
+            // Complete order with payment details
+            order.payment = {
+                transactionId: transactionId,
+                upiApp: document.getElementById('upiApp').value,
+                paymentTime: document.getElementById('paymentTime').value,
+                screenshot: document.getElementById('screenshotFile').files[0] ? 'uploaded' : null,
+                submittedAt: new Date().toLocaleString()
+            };
+            
+            order.status = 'payment_submitted';
+            
+            // Save to all orders
+            const allOrders = JSON.parse(localStorage.getItem('allOrders')) || [];
+            allOrders.push(order);
+            localStorage.setItem('allOrders', JSON.stringify(allOrders));
+            
+            // Clear cart and current order
+            localStorage.removeItem('cart');
+            localStorage.removeItem('currentOrder');
+            
+            // Show success modal
+            document.getElementById('finalOrderId').textContent = order.id;
+            document.getElementById('successModal').style.display = 'flex';
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderData();
+        });
+    </script>
+</body>
+</html>

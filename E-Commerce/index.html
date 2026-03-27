@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuteBunch - Beautiful Flowers & Gifts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====== MOBILE-FIRST RESPONSIVE STYLES ====== */
+        :root {
+            --primary: #ff5a8a;
+            --primary-light: #ff85a2;
+            --primary-dark: #ff3d7f;
+            --secondary: #764ba2;
+            --light: #f9f9f9;
+            --dark: #333;
+            --gray: #666;
+            --light-gray: #f0f0f0;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ====== HEADER - MOBILE FRIENDLY ====== */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-icon {
+            position: relative;
+            color: var(--primary);
+            font-size: 22px;
+            text-decoration: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-btn {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .admin-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            padding: 40px 0;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 100%);
+            min-height: auto;
+        }
+
+        .hero .container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .hero-content {
+            order: 2;
+            text-align: center;
+        }
+
+        .hero-image {
+            order: 1;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 90, 138, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 25px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        /* ====== CATEGORIES ====== */
+        .categories {
+            padding: 60px 0;
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: var(--dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: var(--white);
+            padding: 25px 15px;
+            border-radius: var(--radius);
+            text-align: center;
+            text-decoration: none;
+            color: var(--dark);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 133, 162, 0.15);
+            color: var(--primary);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .category-card h3 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+        }
+
+        .category-card p {
+            color: var(--gray);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* ====== FEATURED PRODUCTS ====== */
+        .featured-products {
+            padding: 60px 0;
+            background: var(--white);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            margin: 0 0 5px 0;
+            color: var(--dark);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .product-category {
+            margin: 0 0 10px 0;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 14px;
+        }
+
+        .current-price {
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .btn-add-to-cart {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-add-to-cart:hover {
+            background: var(--primary-dark);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ====== HOW IT WORKS ====== */
+        .how-it-works {
+            padding: 60px 0;
+            background: var(--light);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .step {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            margin: 0 0 10px 0;
+            color: var(--dark);
+            font-size: 18px;
+        }
+
+        .step p {
+            color: var(--gray);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* ====== UPI BANNER ====== */
+        .upi-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+            margin: 40px 0;
+        }
+
+        .upi-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .upi-info {
+            text-align: center;
+        }
+
+        .upi-info h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .upi-info p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .upi-details {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: var(--radius);
+            backdrop-filter: blur(10px);
+        }
+
+        .upi-id {
+            font-family: monospace;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 16px;
+            word-break: break-all;
+        }
+
+        .btn-copy {
+            background: var(--white);
+            color: var(--secondary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 15px auto 0;
+            transition: var(--transition);
+        }
+
+        .btn-copy:hover {
+            background: var(--light);
+        }
+
+        .qr-placeholder {
+            text-align: center;
+        }
+
+        .qr-code {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+
+        #qrCanvas {
+            width: 150px;
+            height: 150px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background: var(--white);
+        }
+
+        /* ====== CONTACT SECTION ====== */
+        .contact {
+            padding: 60px 0;
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .contact-item h3 {
+            margin: 0 0 5px 0;
+            color: var(--dark);
+            font-size: 18px;
+        }
+
+        .contact-item p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 30px;
+            border-radius: var(--radius);
+        }
+
+        .contact-form h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            text-align: center;
+        }
+
+        .footer-logo i {
+            font-size: 30px;
+            color: var(--primary-light);
+        }
+
+        .footer-logo .logo-text {
+            display: block;
+            margin: 10px 0;
+            font-size: 24px;
+        }
+
+        .footer-logo p {
+            opacity: 0.8;
+            font-size: 14px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 18px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #ccc;
+            margin-bottom: 10px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-newsletter h4 {
+            color: var(--white);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-newsletter p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .newsletter-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--primary-dark);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            opacity: 0.8;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .payment-methods {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .payment-methods i {
+            font-size: 24px;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .payment-methods i:hover {
+            opacity: 1;
+        }
+
+        /* ====== MODAL ====== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: var(--light-gray);
+        }
+
+        .instruction-steps {
+            margin: 25px 0;
+        }
+
+        .instruction {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .step-badge {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .note {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        /* ====== WHATSAPP FLOAT ====== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #128C7E;
+        }
+
+        /* ====== LOADING STATE ====== */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+            grid-column: 1 / -1;
+        }
+
+        /* ====== MEDIA QUERIES ====== */
+        @media (min-width: 576px) {
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+            
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                padding: 80px 0;
+                min-height: 80vh;
+            }
+            
+            .hero .container {
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .hero-content {
+                order: 1;
+                flex: 1;
+                text-align: left;
+            }
+            
+            .hero-image {
+                order: 2;
+                flex: 1;
+            }
+            
+            .hero-title {
+                font-size: 42px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+            
+            .upi-content {
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .contact-grid {
+                flex-direction: row;
+            }
+            
+            .footer-content {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .footer-logo {
+                flex: 2;
+                text-align: left;
+            }
+            
+            .footer-links {
+                flex: 1;
+            }
+            
+            .footer-newsletter {
+                flex: 2;
+            }
+            
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+            
+            /* Hide menu toggle on desktop */
+            .menu-toggle {
+                display: none !important;
+            }
+            
+            /* Show nav links on desktop */
+            .nav-links {
+                display: flex !important;
+                position: static !important;
+                transform: none !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                flex-direction: row !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                width: auto !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .nav-links {
+                gap: 30px;
+            }
+            
+            .hero-title {
+                font-size: 48px;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .steps {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .contact-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .menu-toggle {
+                display: flex !important;
+            }
+            
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                z-index: 999;
+                transition: all 0.3s ease;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 15px;
+                border-radius: 8px;
+                margin: 5px 0;
+            }
+            
+            .navbar {
+                gap: 10px;
+            }
+            
+            .nav-icons {
+                order: 2;
+            }
+            
+            .logo {
+                order: 1;
+                min-width: auto;
+                flex: 0 1 auto;
+            }
+            
+            .menu-toggle {
+                order: 3;
+            }
+            
+            .nav-links {
+                order: 4;
+                width: 100%;
+            }
+        }
+
+        /* Fix for category icons */
+        .fa-rose:before { content: "🌹"; font-style: normal; }
+        .fa-candy-cane:before { content: "🍫"; font-style: normal; }
+        .fa-leaf:before { content: "🌿"; font-style: normal; }
+        .fa-gift:before { content: "🎁"; font-style: normal; }
+        .fa-heart:before { content: "❤️"; font-style: normal; }
+        .fa-birthday-cake:before { content: "🎂"; font-style: normal; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-heart"></i>
+                        <span class="logo-text">CuteBunch</span>
+                    </a>
+                </div>
+                
+                <div class="nav-icons">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="checkout.html" class="admin-btn">
+                        <i class="fas fa-shopping-bag"></i> Checkout
+                    </a>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="products.html">Flowers</a>
+                    <a href="products.html?category=gifts">Gifts</a>
+                    <a href="products.html?category=chocolates">Chocolates</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Spread Love with <span class="highlight">Beautiful Blooms</span></h1>
+                <p class="hero-subtitle">Fresh flowers, thoughtful gifts, and sweet surprises delivered with care.</p>
+                <div class="hero-buttons">
+                    <a href="products.html" class="btn btn-primary">
+                        <i class="fas fa-shopping-bag"></i> Shop Flowers
+                    </a>
+                    <a href="products.html?category=gifts" class="btn btn-secondary">
+                        <i class="fas fa-gift"></i> Explore Gifts
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1563178406-4cdc2923acbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Beautiful Flowers"
+                     loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop By Category</h2>
+            <div class="category-grid">
+                <a href="products.html?category=roses" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-rose"></i>
+                    </div>
+                    <h3>Roses</h3>
+                    <p>Red, Pink, White & More</p>
+                </a>
+                <a href="products.html?category=birthday" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Birthday</h3>
+                    <p>Special Day Flowers</p>
+                </a>
+                <a href="products.html?category=anniversary" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Anniversary</h3>
+                    <p>Romantic Arrangements</p>
+                </a>
+                <a href="products.html?category=chocolates" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-candy-cane"></i>
+                    </div>
+                    <h3>Chocolates</h3>
+                    <p>Sweet Add-ons</p>
+                </a>
+                <a href="products.html?category=gifts" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Gift Combos</h3>
+                    <p>Flowers + Gifts</p>
+                </a>
+                <a href="products.html?category=plants" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Plants</h3>
+                    <p>Live Plants</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Best Sellers</h2>
+            <div class="product-grid" id="featured-products">
+                <div class="loading">Loading products...</div>
+            </div>
+            <div class="text-center">
+                <a href="products.html" class="btn btn-outline">
+                    <i class="fas fa-eye"></i> View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-shopping-cart step-icon"></i>
+                    <h3>Select Products</h3>
+                    <p>Choose from our beautiful collection</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-qrcode step-icon"></i>
+                    <h3>Pay via UPI</h3>
+                    <p>Scan QR or send to our UPI ID</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-receipt step-icon"></i>
+                    <h3>Enter Transaction ID</h3>
+                    <p>Submit UPI Transaction ID</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-truck step-icon"></i>
+                    <h3>Get Delivery</h3>
+                    <p>Receive your order in 2-4 hours</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPI Payment Banner -->
+    <section class="upi-banner">
+        <div class="container">
+            <div class="upi-content">
+                <div class="upi-info">
+                    <h3><i class="fas fa-mobile-alt"></i> Easy UPI Payment</h3>
+                    <p>Pay directly via any UPI app. No complicated checkout process!</p>
+                    <div class="upi-details">
+                        <p style="margin: 0; font-size: 16px;">
+                            <strong>Our UPI ID:</strong> 
+                            <span class="upi-id">m.officialbabu@okicici</span>
+                        </p>
+                        <button class="btn-copy" onclick="copyUPI()">
+                            <i class="far fa-copy"></i> Copy UPI ID
+                        </button>
+                    </div>
+                </div>
+                <div class="qr-placeholder">
+                    <div class="qr-code">
+                        <canvas id="qrCanvas" width="150" height="150"></canvas>
+                        <p style="margin-top: 10px; font-weight: bold;">Scan to Pay</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Call/WhatsApp Us</h3>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>hello@cutebunch.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Delhi, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Hours</h3>
+                            <p>9:00 AM - 9:00 PM, 7 Days</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Quick Message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Phone">
+                        <textarea placeholder="Your Message" rows="4"></textarea>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-heart"></i>
+                    <span class="logo-text">CuteBunch</span>
+                    <p>Making moments special with beautiful flowers and gifts.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">All Products</a>
+                    <a href="products.html?category=roses">Roses</a>
+                    <a href="products.html?category=gifts">Gifts</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Help</h4>
+                    <a href="#contact">Contact Us</a>
+                    <a href="#" onclick="showPaymentHelp(); return false;">Payment Help</a>
+                    <a href="#" onclick="showDeliveryInfo(); return false;">Delivery Info</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe for special offers</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your Email">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CuteBunch.com. All rights reserved.</p>
+                <div class="payment-methods">
+                    <span>Accepted Payments:</span>
+                    <i class="fab fa-google-pay" title="Google Pay"></i>
+                    <i class="fab fa-phonepe" title="PhonePe"></i>
+                    <i class="fas fa-qrcode" title="UPI"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/919876543210?text=Hi%20CuteBunch,%20I%20need%20help%20with%20my%20order" 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Payment Help Modal -->
+    <div id="paymentHelpModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3><i class="fas fa-rupee-sign"></i> Payment Instructions</h3>
+            <div class="instruction-steps">
+                <div class="instruction">
+                    <span class="step-badge">1</span>
+                    <p>Add products to cart and go to checkout page</p>
+                </div>
+                <div class="instruction">
+                    <span class="step-badge">2</span>
+                    <p>You'll see our UPI ID: <strong>m.officialbabu@okicici</strong></p>
+                </div>
+                <div class="instruction">
+                    <span class="step-badge">3</span>
+                    <p>Open any UPI app (GPay, PhonePe, Paytm, etc.)</p>
+                </div>
+                <div class="instruction">
+                    <span class="step-badge">4</span>
+                    <p>Send payment to our UPI ID</p>
+                </div>
+                <div class="instruction">
+                    <span class="step-badge">5</span>
+                    <p>Copy the Transaction ID from your UPI app</p>
+                </div>
+                <div class="instruction">
+                    <span class="step-badge">6</span>
+                    <p>Enter Transaction ID on checkout page and submit</p>
+                </div>
+                <div class="instruction">
+                    <span class="step-badge">7</span>
+                    <p>We'll verify and confirm your order via WhatsApp</p>
+                </div>
+            </div>
+            <p class="note"><i class="fas fa-info-circle"></i> Orders are processed after payment verification. Delivery in 2-4 hours.</p>
+        </div>
+    </div>
+
+    <!-- Load QR Code library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    
+    <script>
+        // ============================================
+        // MOBILE MENU TOGGLE - FIXED VERSION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (menuToggle && navLinks) {
+                // Initial check for screen size
+                checkScreenSize();
+                
+                // Listen for menu toggle click
+                menuToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('active');
+                    menuToggle.innerHTML = navLinks.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+                
+                // Close menu when clicking on a link
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 767) {
+                            navLinks.classList.remove('active');
+                            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    });
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 767) {
+                        if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                            navLinks.classList.remove('active');
+                            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    }
+                });
+                
+                // Handle window resize
+                window.addEventListener('resize', checkScreenSize);
+            }
+            
+            function checkScreenSize() {
+                const menuToggle = document.getElementById('menuToggle');
+                const navLinks = document.getElementById('navLinks');
+                
+                if (window.innerWidth > 767) {
+                    // Desktop - always show menu, hide toggle
+                    if (navLinks) {
+                        navLinks.classList.remove('active');
+                        navLinks.style.display = 'flex';
+                    }
+                    if (menuToggle) {
+                        menuToggle.style.display = 'none';
+                    }
+                } else {
+                    // Mobile - hide menu initially, show toggle
+                    if (navLinks) {
+                        navLinks.classList.remove('active');
+                        navLinks.style.display = 'none';
+                    }
+                    if (menuToggle) {
+                        menuToggle.style.display = 'flex';
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            }
+            
+            // Initialize other functions
+            updateCartCount();
+            generateQRCode();
+            loadFeaturedProducts();
+            setupContactForm();
+            setupNewsletterForm();
+        });
+
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const CONFIG = {
+            UPI_ID: "m.officialbabu@okicici",
+            WHATSAPP_NUMBER: "919876543210",
+            COMPANY_NAME: "CuteBunch",
+            DEFAULT_AMOUNT: "499"
+        };
+
+        // ============================================
+        // CART FUNCTIONS
+        // ============================================
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const cartCount = document.querySelector('.cart-count');
+                if (cartCount) {
+                    cartCount.textContent = cart.length;
+                }
+            } catch(e) {
+                console.log('Cart error:', e);
+            }
+        }
+
+        // ============================================
+        // UPI FUNCTIONS
+        // ============================================
+        function copyUPI() {
+            navigator.clipboard.writeText(CONFIG.UPI_ID)
+                .then(() => {
+                    alert('UPI ID copied to clipboard!');
+                })
+                .catch(() => {
+                    // Fallback method
+                    const textArea = document.createElement('textarea');
+                    textArea.value = CONFIG.UPI_ID;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    alert('UPI ID copied!');
+                });
+        }
+
+        function generateQRCode() {
+            try {
+                const upiString = `upi://pay?pa=${CONFIG.UPI_ID}&pn=${CONFIG.COMPANY_NAME}&am=${CONFIG.DEFAULT_AMOUNT}&cu=INR&tn=Flower%20Order`;
+                const canvas = document.getElementById('qrCanvas');
+                
+                QRCode.toCanvas(canvas, upiString, {
+                    width: 150,
+                    margin: 1,
+                    color: {
+                        dark: '#000000',
+                        light: '#FFFFFF'
+                    }
+                }, function(error) {
+                    if (error) {
+                        console.error('QR Code error:', error);
+                        // Show placeholder if QR fails
+                        canvas.parentElement.innerHTML = `
+                            <div style="width: 150px; height: 150px; background: white; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; margin: 0 auto;">
+                                <div style="text-align: center;">
+                                    <p style="color: #333; margin: 0;">QR Code</p>
+                                    <p style="color: #666; font-size: 12px; margin: 5px 0 0 0;">UPI ID: ${CONFIG.UPI_ID}</p>
+                                </div>
+                            </div>
+                            <p style="margin-top: 10px; font-weight: bold;">Scan to Pay</p>
+                        `;
+                    }
+                });
+            } catch(e) {
+                console.log('QR Code generation skipped:', e);
+            }
+        }
+
+        // ============================================
+        // PRODUCT FUNCTIONS
+        // ============================================
+        function loadFeaturedProducts() {
+            // Sample featured products
+            const featuredProducts = [
+                {
+                    id: 1,
+                    name: "Red Rose Bouquet",
+                    category: "Roses",
+                    price: 599,
+                    image: "https://images.unsplash.com/photo-1559561738-30c56753feb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    featured: true,
+                    bestseller: true
+                },
+                {
+                    id: 2,
+                    name: "Birthday Special",
+                    category: "Birthday",
+                    price: 899,
+                    image: "https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    featured: true,
+                    discount: 10
+                },
+                {
+                    id: 3,
+                    name: "Chocolate Bouquet",
+                    category: "Gift Combos",
+                    price: 1299,
+                    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    featured: true,
+                    bestseller: true
+                },
+                {
+                    id: 4,
+                    name: "Love Anniversary",
+                    category: "Anniversary",
+                    price: 1499,
+                    originalPrice: 1799,
+                    image: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    featured: true
+                }
+            ];
+
+            displayFeaturedProducts(featuredProducts);
+        }
+
+        function displayFeaturedProducts(products) {
+            const container = document.getElementById('featured-products');
+            if (!container) return;
+
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        ${product.bestseller ? '<span class="product-badge">Bestseller</span>' : ''}
+                        ${product.discount ? `<span class="discount-badge">-${product.discount}%</span>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-category">${product.category}</p>
+                        <div class="product-price">
+                            ${product.originalPrice ? 
+                                `<span class="original-price">₹${product.originalPrice}</span>` : ''}
+                            <span class="current-price">₹${product.price}</span>
+                        </div>
+                        <button class="btn-add-to-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            alert('Product added to cart! Please visit Products page for full cart functionality.');
+            updateCartCount();
+        }
+
+        // ============================================
+        // FORM FUNCTIONS
+        // ============================================
+        function setupContactForm() {
+            const form = document.getElementById('contactForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We\'ll contact you soon.');
+                    form.reset();
+                });
+            }
+        }
+
+        function setupNewsletterForm() {
+            const form = document.querySelector('.newsletter-form');
+            if (form) {
+                const button = form.querySelector('button');
+                const input = form.querySelector('input');
+                
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (input.value) {
+                        alert('Thank you for subscribing!');
+                        input.value = '';
+                    } else {
+                        alert('Please enter your email');
+                    }
+                });
+            }
+        }
+
+        // ============================================
+        // MODAL FUNCTIONS
+        // ============================================
+        function showPaymentHelp() {
+            document.getElementById('paymentHelpModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showDeliveryInfo() {
+            alert('🚚 Delivery Information:\n\n' +
+                  '• Same day delivery within city\n' +
+                  '• Delivery time: 2-4 hours\n' +
+                  '• Free delivery on orders above ₹999\n' +
+                  '• Cash on Delivery not available\n' +
+                  '• Contact us for bulk orders');
+        }
+
+        function closeModal() {
+            document.getElementById('paymentHelpModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('paymentHelpModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

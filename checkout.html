@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout - CuteBunch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: #fff;
+    width: 350px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.amount {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ff5a8a;
+    margin: 15px 0;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #ff5a8a;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff3d75;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>CuteBunch Checkout</h2>
+    <p>Total Payable</p>
+    <div class="amount">₹499</div>
+
+    <button onclick="startPayment()">Pay Now via UPI</button>
+</div>
+
+<!-- Razorpay Checkout Library -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+function startPayment() {
+
+    const amount = 499 * 100; // paise
+
+    var options = {
+        key: "rzp_live_Ruvu1unwMkK27t",
+        amount: amount,
+        currency: "INR",
+        name: "CuteBunch",
+        description: "Order Payment",
+        image: "https://dummyimage.com/200x200/ff5a8a/ffffff.png&text=CuteBunch",
+
+        handler: function (response) {
+            alert(
+                "Payment Successful!\n\n" +
+                "Payment ID: " + response.razorpay_payment_id
+            );
+            console.log("Payment Response:", response);
+        },
+
+        prefill: {
+            name: "",
+            email: "",
+            contact: ""
+        },
+
+        theme: {
+            color: "#ff5a8a"
+        },
+
+        // ✅ FORCE ONLY UPI PAYMENT
+        method: {
+            upi: true,
+            card: false,
+            netbanking: false,
+            wallet: false,
+            emi: false
+        }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+}
+</script>
+
+
+</body>
+</html>
